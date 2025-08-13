@@ -1,0 +1,297 @@
+‎<script type="text/javascript">
+‎	atOptions = {
+‎		'key' : 'f5521c87ed637ff5f55128180b93bbd8',
+‎		'format' : 'iframe',
+‎		'height' : 50,
+‎		'width' : 320,
+‎		'params' : {}
+‎	};
+‎</script>
+‎<script type="text/javascript" src="//www.highperformanceformat.com/f5521c87ed637ff5f55128180b93bbd8/invoke.js"></script>
+‎<!DOCTYPE html>
+‎<html lang="en">
+‎<head>
+‎<meta charset="UTF-8">
+‎<meta name="viewport" content="width=device-width, initial-scale=1.0">
+‎<title>Happy 79th Independence Day</title>
+‎<style>
+‎  body {
+‎    margin: 0;
+‎    padding: 0;
+‎    text-align: center;
+‎    color: white;
+‎    font-family: Arial, sans-serif;
+‎    /* Naya radial gradient background */
+‎    background: radial-gradient(circle at center, orange 0%, white 50%, green 100%);
+‎    background-size: 200% 200%;
+‎    animation: glowbg 8s ease infinite;
+‎  }
+‎  @keyframes glowbg {
+‎    0% { background-position: 0% 50%; }
+‎    50% { background-position: 100% 50%; }
+‎    100% { background-position: 0% 50%; }
+‎  }
+‎  .container {
+‎    background: rgba(0,0,0,0.4);
+‎    padding: 20px;
+‎    border-radius: 15px;
+‎    margin: 20px auto;
+‎    max-width: 500px;
+‎  }
+‎  img {
+‎    max-width: 100%;
+‎    border-radius: 10px;
+‎  }
+‎  input, select {
+‎    padding: 10px;
+‎    width: 80%;
+‎    margin: 10px 0;
+‎    border-radius: 5px;
+‎    border: none;
+‎  }
+‎  button {
+‎    padding: 10px 20px;
+‎    border: none;
+‎    background: orange;
+‎    color: white;
+‎    font-weight: bold;
+‎    border-radius: 5px;
+‎    cursor: pointer;
+‎    margin: 5px; /* Buttons ke beech gap ke liye */
+‎  }
+‎  #shareBtnContainer {
+‎    display: none; /* Pehle se hide rahega */
+‎    margin-top: 10px;
+‎  }
+‎  #whatsappShareBtn {
+‎    background: #25D366; /* WhatsApp ka green color */
+‎  }
+‎  #genericShareBtn {
+‎    background: #007bff; /* Ek standard blue color */
+‎  }
+‎  #output h2 {
+‎    color: yellow;
+‎    text-shadow: 2px 2px 5px black;
+‎    animation: glow 1s infinite alternate;
+‎  }
+‎  #output p {
+‎    color: white;
+‎    font-size: 14px;
+‎    text-shadow: 1px 1px 3px black;
+‎  }
+‎  @keyframes glow {
+‎    from { text-shadow: 0 0 10px orange, 0 0 20px green; }
+‎    to { text-shadow: 0 0 20px white, 0 0 30px orange; }
+‎  }
+‎  canvas {
+‎    position: fixed;
+‎    top: 0;
+‎    left: 0;
+‎    pointer-events: none;
+‎  }
+‎</style>
+‎</head>
+‎<body>
+‎
+‎<canvas id="canvas"></canvas>
+‎
+‎<div class="container">
+‎  <img src="giphy.gif" alt="Independence Day GIF">
+‎  <h1>🇮🇳 Happy 79th Independence Day 🇮🇳</h1>
+‎  
+‎  <audio controls autoplay >
+‎    <source src="jana-gana-mana.mp3" type="audio/mpeg">
+‎    Your browser does not support the audio element.
+‎  </audio>
+‎  
+‎  <div id="input-area">
+‎    <input type="text" id="nameInput" placeholder="Apna naam likhiye">
+‎    <select id="messageSelect">
+‎      <option value="1">जय हिन्द! 🇮🇳</option>
+‎      <option value="2">हमारे वीर शहीदों को नमन।</option>
+‎      <option value="3">वंदे मातरम!</option>
+‎      <option value="4">आजादी का यह दिन हमारे गौरवशाली इतिहास की याद दिलाता है।</option>
+‎      <option value="5">हम सभी भारतीय एक हैं, और यही हमारी ताकत है।</option>
+‎      <option value="6">आओ, मिलकर एक नए और प्रगतिशील भारत का निर्माण करें।</option>
+‎      <option value="7">हमारा तिरंगा सदा ऊँचा रहे! जय भारत।</option>
+‎      <option value="8">79वें स्वतंत्रता दिवस की हार्दिक शुभकामनाएँ।</option>
+‎      <option value="9">स्वतंत्रता के 79 साल, विकास और गौरव के बेमिसाल।</option>
+‎      <option value="10">एकता और अखंडता का प्रतीक, 79वें स्वतंत्रता दिवस की जय हो!</option>
+‎      <option value="11">आओ, 79वें स्वतंत्रता दिवस पर मिलकर तिरंगा फहराएं।</option>
+‎    </select>
+‎    <button onclick="generateMessage()">Generate</button>
+‎  </div>
+‎  
+‎  <div id="output"></div>
+‎  <div id="shareBtnContainer">
+‎    <button id="whatsappShareBtn" onclick="shareToWhatsApp()">📲 Share on WhatsApp</button>
+‎    <button id="genericShareBtn" onclick="shareAsImage()">📲 Share</button>
+‎  </div>
+‎</div>
+‎
+‎<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+‎<script>
+‎let greetingMessageText = "";
+‎
+‎function loadNameFromURL() {
+‎  const urlParams = new URLSearchParams(window.location.search);
+‎  const name = urlParams.get('name');
+‎  if (name) {
+‎    document.getElementById("nameInput").value = name;
+‎    generateMessage();
+‎  } else {
+‎    document.getElementById("output").innerHTML = `<h2>🇮🇳 Happy 79th Independence Day 🎆</h2><p>Apna naam likh kar ek shubhkaamna message banayein!</p>`;
+‎  }
+‎}
+‎
+‎function generateMessage() {
+‎  const name = document.getElementById("nameInput").value.trim();
+‎  const messageOption = document.getElementById("messageSelect").value;
+‎  let customMessage = "";
+‎
+‎  if (!name) {
+‎    alert("Kripya apna naam likhiye");
+‎    return;
+‎  }
+‎
+‎  if (messageOption === "1") {
+‎    customMessage = `आज हम सब मिलकर अपने वीर शहीदों को नमन करें, जिन्होंने अपनी जान कुर्बान करके हमें आज़ादी दी। जय हिन्द! 🇮🇳`;
+‎  } else if (messageOption === "2") {
+‎    customMessage = `हमारे वीर शहीदों को नमन। आपकी कुर्बानियों को कभी भुलाया नहीं जा सकता। जय भारत! 🙏`;
+‎  } else if (messageOption === "3") {
+‎    customMessage = `स्वतंत्रता दिवस की हार्दिक शुभकामनाएँ! आओ हम सब मिलकर एक बेहतर भारत का निर्माण करें। वंदे मातरम!`;
+‎  } else if (messageOption === "4") {
+‎    customMessage = `आजादी का यह दिन हमें हमारे गौरवशाली इतिहास की याद दिलाता है। जय हिन्द!`;
+‎  } else if (messageOption === "5") {
+‎    customMessage = `हम सभी भारतीय एक हैं, और यही हमारी ताकत है। स्वतंत्रता दिवस की शुभकामनाएँ।`;
+‎  } else if (messageOption === "6") {
+‎    customMessage = `आओ, मिलकर एक नए और प्रगतिशील भारत का निर्माण करें। जय हिंद, जय भारत!`;
+‎  } else if (messageOption === "7") {
+‎    customMessage = `हमारा तिरंगा सदा ऊँचा रहे! जय भारत।`;
+‎  }
+‎  // Naye Slogans ke liye code
+‎  else if (messageOption === "8") {
+‎    customMessage = `79वें स्वतंत्रता दिवस की हार्दिक शुभकामनाएँ।`;
+‎  } else if (messageOption === "9") {
+‎    customMessage = `स्वतंत्रता के 79 साल, विकास और गौरव के बेमिसाल। जय भारत!`;
+‎  } else if (messageOption === "10") {
+‎    customMessage = `एकता और अखंडता का प्रतीक, 79वें स्वतंत्रता दिवस की जय हो!`;
+‎  } else if (messageOption === "11") {
+‎    customMessage = `आओ, 79वें स्वतंत्रता दिवस पर मिलकर तिरंगा फहराएं।`;
+‎  }
+‎
+‎  greetingMessageText = `🇮🇳 Happy 79th Independence Day from ${name} 🎆\n` + customMessage;
+‎
+‎  document.getElementById("output").innerHTML = `<h2>🇮🇳 Happy 79th Independence Day from ${name} 🎆</h2>
+‎    <p>${customMessage.replace(/\n/g, '<br>')}</p>`;
+‎
+‎  const shareBtnContainer = document.getElementById("shareBtnContainer");
+‎  shareBtnContainer.style.display = "block";
+‎
+‎  const url = new URL(window.location.href);
+‎  url.searchParams.set('name', name);
+‎  window.history.replaceState({}, '', url.toString());
+‎
+‎  launchFireworks();
+‎}
+‎
+‎function shareToWhatsApp() {
+‎  const url = `whatsapp://send?text=${encodeURIComponent(greetingMessageText)}`;
+‎  window.open(url, '_blank');
+‎}
+‎
+‎function shareAsImage() {
+‎  const container = document.querySelector(".container");
+‎  const inputArea = document.getElementById("input-area");
+‎  const shareBtnContainer = document.getElementById("shareBtnContainer");
+‎  
+‎  inputArea.style.display = 'none';
+‎  shareBtnContainer.style.display = 'none';
+‎
+‎  html2canvas(container, {
+‎    scale: 2,
+‎    backgroundColor: null,
+‎  }).then(canvas => {
+‎    canvas.toBlob(function(blob) {
+‎      const file = new File([blob], 'Independence-Day-Card.png', {type: 'image/png'});
+‎      const shareData = {
+‎        title: 'Happy 78th Independence Day',
+‎        text: greetingMessageText,
+‎        files: [file]
+‎      };
+‎
+‎      if (navigator.canShare && navigator.canShare(shareData)) {
+‎        navigator.share(shareData)
+‎          .then(() => console.log('Image shared successfully'))
+‎          .catch((error) => console.log('Error sharing:', error));
+‎      } else {
+‎        const fallbackMsg = `${greetingMessageText}\n\nYeh greeting card yahan dekhein: ${window.location.href}`;
+‎        alert(`Sorry, image sharing is not supported on this device.\n\nMessage: ${fallbackMsg}`);
+‎      }
+‎      
+‎      inputArea.style.display = 'block';
+‎      shareBtnContainer.style.display = 'block';
+‎    }, 'image/png');
+‎  });
+‎}
+‎
+‎window.onload = loadNameFromURL;
+‎
+‎const canvas = document.getElementById("canvas");
+‎const ctx = canvas.getContext("2d");
+‎let particles = [];
+‎
+‎function resizeCanvas() {
+‎  canvas.width = window.innerWidth;
+‎  canvas.height = window.innerHeight;
+‎}
+‎window.addEventListener("resize", resizeCanvas);
+‎resizeCanvas();
+‎
+‎function launchFireworks(){
+‎  for(let i=0;i<100;i++){
+‎    particles.push({
+‎      x: canvas.width / 2,
+‎      y: canvas.height,
+‎      radius: Math.random() * 2 + 2,
+‎      color: `hsl(${Math.random() * 360},100%,50%)`,
+‎      speedX: (Math.random() - 0.5) * 10,
+‎      speedY: -(Math.random() * 10 + 10),
+‎      alpha: 1
+‎    });
+‎  }
+‎}
+‎
+‎function animate(){
+‎  ctx.clearRect(0,0,canvas.width,canvas.height);
+‎  particles.forEach((p, index) => {
+‎    p.x += p.speedX;
+‎    p.y += p.speedY;
+‎    p.speedY += 0.2;
+‎    p.alpha -= 0.01;
+‎    ctx.globalAlpha = p.alpha;
+‎    ctx.beginPath();
+‎    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+‎    ctx.fillStyle = p.color;
+‎    ctx.fill();
+‎    if(p.alpha <= 0) particles.splice(index, 1);
+‎  });
+‎  requestAnimationFrame(animate);
+‎}
+‎animate();
+‎</script>
+‎</body>
+‎</html>
+‎<script type="text/javascript">
+‎	atOptions = {
+‎		'key' : '1a6f70c14cdbab2ea5a5b7a648a23585',
+‎		'format' : 'iframe',
+‎		'height' : 60,
+‎		'width' : 468,
+‎		'params' : {}
+‎	};
+‎</script>
+‎<script type="text/javascript" src="//www.highperformanceformat.com/1a6f70c14cdbab2ea5a5b7a648a23585/invoke.js"></script>
+‎<script type='text/javascript' src='//pl27410288.profitableratecpm.com/d0/a2/4b/d0a24b6364b51c6831ce3fca7fd792a3.js'></script>
+‎<script async="async" data-cfasync="false" src="//pl27409979.profitableratecpm.com/709696aa6ddc237b60b3c57df8417925/invoke.js"></script>
+‎<div id="container-709696aa6ddc237b60b3c57df8417925"></div>
